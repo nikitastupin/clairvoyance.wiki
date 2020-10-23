@@ -1,3 +1,9 @@
+## `__main__.py`
+
+This module contains code needed for running clairvoyance from command line (e.g. `python3 -m clairvoyance`).
+
+As of 24 Oct 2020 it also contains code for running [`clairvoyance()`](https://github.com/nikitastupin/clairvoyance/blob/7e4f056542e6a50b7cb8b8316238ea00ff806e7a/clairvoyance/oracle.py#L400) on each of types. This part should be moved to `oracle.py` or another module.
+
 ## `oracle.py`
 
 This module contains code for creating schema. There are two main types of functions:
