@@ -7,6 +7,56 @@ $ cd clairvoyance
 $ python3 -m unittest tests/*_test.py
 ```
 
+# How clairvoyance works?
+
+Let's assume that we have [Apollo Server](https://github.com/apollographql/apollo-server) as our target and introspection is disabled. What "features" of Apollo Server can we use in order to obtain schema? Please note that examples shown on fields but same techniques apply to arguments as well.
+
+### Suggestions
+
+If we supply invalid field which is similar to valid field, underlying [graphql-js](https://github.com/graphql/graphql-js) library will kindly give us list of suggestions.
+
+```
+POST / HTTP/1.1
+Host: localhost:64148
+Content-Type: application/json
+Content-Length: 21
+
+{"query": "{ star }"}
+```
+
+```
+HTTP/1.1 400 Bad Request
+...
+Keep-Alive: timeout=5
+
+{"errors":[{"message":"Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?","locations":[{"line":1,"column":3}]}]}
+```
+
+More information about this behaviour can be found in [How apollo-server suggestions works?](https://github.com/nikitastupin/clairvoyance/issues/2) issue.
+
+### Supplying multiple fields
+
+If we supply multiple fields, we'll get error for each field.
+
+```
+POST / HTTP/1.1
+Host: localhost:64148
+Content-Type: application/json
+Content-Length: 27
+
+{"query": "{ star spice }"}
+```
+
+```
+HTTP/1.1 400 Bad Request
+...
+Keep-Alive: timeout=5
+
+{"errors":[{"message":"Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?","locations":[{"line":1,"column":3}]},{"message":"Cannot query field \"spice\" on type \"Root\". Did you mean \"species\"?","locations":[{"line":1,"column":8}]}]}
+```
+
+This allows us to speed up the process of probing for fields and arguments (up to several thousand of words per second). 
+
 # Modules description
 
 ### `__main__.py`
