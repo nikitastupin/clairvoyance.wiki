@@ -24,7 +24,25 @@ $ cat schema.json | jq '.data.__schema | keys'
 
 We can skip `directives` for now, as well as `mutationType`, `queryType` and `subscriptionType` because they are simple `{"name": "Root"}` dictionaries where `Root` can be obtained by `__typename` field.
 
-The interesting part is 
+The interesting part is `types` key. Let's take a closer look at it. It's an array each element of which is following.
+
+```
+$ cat schema.json | jq '.data.__schema.types[0] | keys'
+[
+  "description",
+  "enumValues",
+  "fields",
+  "inputFields",
+  "interfaces",
+  "kind",
+  "name",
+  "possibleTypes"
+]
+```
+
+Most important keys are `name`, `kind`, `fields` and `inputFields`. `enumValues` and `possibleTypes` are important too but they aren't supported by clairvoyance yet. `description` and `interfaces` aren't so important and probably hard to obtain.
+
+...
 
 ## [Apollo Server](https://github.com/apollographql/apollo-server) / [graphql-js](https://github.com/graphql/graphql-js) "features"
 
