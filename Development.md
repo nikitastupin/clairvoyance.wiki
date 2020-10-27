@@ -36,6 +36,27 @@ Keep-Alive: timeout=5
 
 More information about this behaviour can be found in [How apollo-server suggestions works?](https://github.com/nikitastupin/clairvoyance/issues/2) issue.
 
+### Valid fields cause specific errors or do not cause errors at all 
+
+```
+POST / HTTP/1.1
+Host: localhost:64148
+Content-Type: application/json
+Content-Length: 29
+
+{"query": "{ vehicle }"}
+```
+
+```
+HTTP/1.1 400 Bad Request
+...
+Keep-Alive: timeout=5
+
+{"errors":[{"message":"Field \"vehicle\" of type \"Vehicle\" must have a selection of subfields. Did you mean \"vehicle { ... }\"?","locations":[{"line":1,"column":3}]}]}
+```
+
+So we can understand if field is valid even without suggestions.
+
 ### Supplying multiple fields
 
 If we supply multiple fields, we'll get error for each field.
