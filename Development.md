@@ -78,7 +78,7 @@ Keep-Alive: timeout=5
 {"errors":[{"message":"Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?","locations":[{"line":1,"column":3}]},{"message":"Cannot query field \"spice\" on type \"Root\". Did you mean \"species\"?","locations":[{"line":1,"column":8}]}]}
 ```
 
-This allows us to speed up the process of probing for fields and arguments (up to several thousand of words per second). 
+This allows us to speed up the process of probing for fields and arguments (up to several thousand words per second with single thread). 
 
 # Modules description
 
