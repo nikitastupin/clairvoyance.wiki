@@ -57,6 +57,44 @@ Keep-Alive: timeout=5
 
 So we can understand if field is valid even without suggestions.
 
+### We don't need valid arguments
+
+`film` field requires `id` or `filmID` to be provided.
+
+```
+POST / HTTP/1.1
+...
+Content-Length: 26
+
+{"query": "{ film {id} }"}
+```
+
+```
+HTTP/1.1 200 OK
+...
+Keep-Alive: timeout=5
+
+{"errors":[{"message":"must provide id or filmID","locations":[{"line":1,"column":3}],"path":["film"]}],"data":{"film":null}}
+```
+
+However it doesn't matter because Apollo Server / graphql-js kindly generates error messages for `film`'s fields even without valid arguments.
+
+```
+POST / HTTP/1.1
+...
+Content-Length: 30
+
+{"query": "{ film { titl } }"}
+```
+
+```
+HTTP/1.1 400 Bad Request
+...
+Keep-Alive: timeout=5
+
+{"errors":[{"message":"Cannot query field \"titl\" on type \"Film\". Did you mean \"title\"?","locations":[{"line":1,"column":10}]}]}
+```
+
 ### Supplying multiple fields
 
 If we supply multiple fields, we'll get error for each field.
