@@ -15,7 +15,7 @@ _Please note that examples shown on fields but same techniques apply to argument
 
 ### Suggestions
 
-If we supply invalid field which is similar to valid field, underlying [graphql-js](https://github.com/graphql/graphql-js) library will kindly give us list of suggestions.
+If we supply invalid field which is similar to valid field, underlying [graphql-js](https://github.com/graphql/graphql-js) library will kindly give us list of suggestions with valid fields.
 
 ```
 POST / HTTP/1.1
