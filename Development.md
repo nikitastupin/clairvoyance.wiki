@@ -9,7 +9,9 @@ $ python3 -m unittest tests/*_test.py
 
 # How clairvoyance works?
 
-Let's assume that we have [Apollo Server](https://github.com/apollographql/apollo-server) as our target and introspection is disabled. What "features" of Apollo Server can we use in order to obtain schema? Please note that examples shown on fields but same techniques apply to arguments as well.
+Let's assume that we have [Apollo Server](https://github.com/apollographql/apollo-server) as our target and introspection is disabled. What "features" of Apollo Server can we use in order to obtain schema?
+
+_Please note that examples shown on fields but same techniques apply to arguments as well._
 
 ### Suggestions
 
