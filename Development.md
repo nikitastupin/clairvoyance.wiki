@@ -9,13 +9,32 @@ $ python3 -m unittest tests/*_test.py
 
 # How clairvoyance works?
 
-Let's assume that we have [Apollo Server](https://github.com/apollographql/apollo-server) as our target and introspection is disabled. What "features" of Apollo Server can we use in order to obtain schema?
+Since we're trying to obtain valid schema it's good to know what essential components each valid schema has. Pick a schema of your choice and look at top-level keys.
+
+```
+$ cat schema.json | jq '.data.__schema | keys'
+[
+  "directives",
+  "mutationType",
+  "queryType",
+  "subscriptionType",
+  "types"
+]
+```
+
+We can skip `directives` for now, as well as `mutationType`, `queryType` and `subscriptionType` because they are simple `{"name": "Root"}` dictionaries where `Root` can be obtained by `__typename` field.
+
+The interesting part is 
+
+## [Apollo Server](https://github.com/apollographql/apollo-server) / [graphql-js](https://github.com/graphql/graphql-js) "features"
+
+Let's assume that we have Apollo Server as our target and introspection is disabled. What "features" of Apollo Server can we use in order to obtain schema?
 
 _Please note that examples shown on fields but same techniques apply to arguments as well._
 
 ### Suggestions
 
-If we supply invalid field which is similar to valid field, underlying [graphql-js](https://github.com/graphql/graphql-js) library will kindly give us list of suggestions with valid fields.
+If we supply invalid field which is similar to valid field, underlying graphql-js library will kindly give us list of suggestions with valid fields.
 
 ```
 POST / HTTP/1.1
