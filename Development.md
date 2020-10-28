@@ -55,20 +55,25 @@ _Please note that examples shown on fields but same techniques apply to argument
 If we supply invalid field which is similar to valid field, underlying graphql-js library will kindly give us list of suggestions with valid fields.
 
 ```
-POST / HTTP/1.1
-Host: localhost:64148
-Content-Type: application/json
-Content-Length: 21
-
-{"query": "{ star }"}
+{
+  "query": "{ star }"
+}
 ```
 
 ```
-HTTP/1.1 400 Bad Request
-...
-Keep-Alive: timeout=5
-
-{"errors":[{"message":"Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?","locations":[{"line":1,"column":3}]}]}
+{
+  "errors": [
+    {
+      "message": "Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ]
+    }
+  ]
+}
 ```
 
 More information about this behaviour can be found in [How apollo-server suggestions works?](https://github.com/nikitastupin/clairvoyance/issues/2) issue.
@@ -76,20 +81,25 @@ More information about this behaviour can be found in [How apollo-server suggest
 ### Valid fields cause specific errors or do not cause errors at all 
 
 ```
-POST / HTTP/1.1
-Host: localhost:64148
-Content-Type: application/json
-Content-Length: 29
-
-{"query": "{ vehicle }"}
+{
+  "query": "{ vehicle }"
+}
 ```
 
 ```
-HTTP/1.1 400 Bad Request
-...
-Keep-Alive: timeout=5
-
-{"errors":[{"message":"Field \"vehicle\" of type \"Vehicle\" must have a selection of subfields. Did you mean \"vehicle { ... }\"?","locations":[{"line":1,"column":3}]}]}
+{
+  "errors": [
+    {
+      "message": "Field \"vehicle\" of type \"Vehicle\" must have a selection of subfields. Did you mean \"vehicle { ... }\"?",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ]
+    }
+  ]
+}
 ```
 
 So we can understand if field is valid even without suggestions.
@@ -99,37 +109,55 @@ So we can understand if field is valid even without suggestions.
 `film` field requires `id` or `filmID` to be provided.
 
 ```
-POST / HTTP/1.1
-...
-Content-Length: 26
-
-{"query": "{ film {id} }"}
+{
+  "query": "{ film {id} }"
+}
 ```
 
 ```
-HTTP/1.1 200 OK
-...
-Keep-Alive: timeout=5
-
-{"errors":[{"message":"must provide id or filmID","locations":[{"line":1,"column":3}],"path":["film"]}],"data":{"film":null}}
+{
+  "errors": [
+    {
+      "message": "must provide id or filmID",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ],
+      "path": [
+        "film"
+      ]
+    }
+  ],
+  "data": {
+    "film": null
+  }
+}
 ```
 
 However it doesn't matter in case of obtaining field name and type because Apollo Server / graphql-js kindly generates error messages for `film`'s fields even without valid arguments.
 
 ```
-POST / HTTP/1.1
-...
-Content-Length: 30
-
-{"query": "{ film { titl } }"}
+{
+  "query": "{ film { titl } }"
+}
 ```
 
 ```
-HTTP/1.1 400 Bad Request
-...
-Keep-Alive: timeout=5
-
-{"errors":[{"message":"Cannot query field \"titl\" on type \"Film\". Did you mean \"title\"?","locations":[{"line":1,"column":10}]}]}
+{
+  "errors": [
+    {
+      "message": "Cannot query field \"titl\" on type \"Film\". Did you mean \"title\"?",
+      "locations": [
+        {
+          "line": 1,
+          "column": 10
+        }
+      ]
+    }
+  ]
+}
 ```
 
 ### Supplying multiple fields
@@ -137,20 +165,34 @@ Keep-Alive: timeout=5
 If we supply multiple fields, we'll get error for each field.
 
 ```
-POST / HTTP/1.1
-Host: localhost:64148
-Content-Type: application/json
-Content-Length: 27
-
-{"query": "{ star spice }"}
+{
+  "query": "{ star spice }"
+}
 ```
 
 ```
-HTTP/1.1 400 Bad Request
-...
-Keep-Alive: timeout=5
-
-{"errors":[{"message":"Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?","locations":[{"line":1,"column":3}]},{"message":"Cannot query field \"spice\" on type \"Root\". Did you mean \"species\"?","locations":[{"line":1,"column":8}]}]}
+{
+  "errors": [
+    {
+      "message": "Cannot query field \"star\" on type \"Root\". Did you mean \"starship\"?",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "message": "Cannot query field \"spice\" on type \"Root\". Did you mean \"species\"?",
+      "locations": [
+        {
+          "line": 1,
+          "column": 8
+        }
+      ]
+    }
+  ]
+}
 ```
 
 This allows us to speed up the process of probing for fields and arguments (up to several thousand words per second with single thread). 
