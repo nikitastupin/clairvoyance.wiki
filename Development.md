@@ -114,7 +114,7 @@ Keep-Alive: timeout=5
 {"errors":[{"message":"must provide id or filmID","locations":[{"line":1,"column":3}],"path":["film"]}],"data":{"film":null}}
 ```
 
-However it doesn't matter because Apollo Server / graphql-js kindly generates error messages for `film`'s fields even without valid arguments.
+However it doesn't matter in case of obtaining field name and type because Apollo Server / graphql-js kindly generates error messages for `film`'s fields even without valid arguments.
 
 ```
 POST / HTTP/1.1
