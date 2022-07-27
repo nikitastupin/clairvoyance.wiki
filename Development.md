@@ -1,3 +1,8 @@
+# Principles
+
+- [Do One Thing and Do It Well](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well) to keep the program simple, maintainable, and robust.
+- Play nicely with other tools. Particularly, produce an output that can be consumed by other tools. To support the Do One Thing and Do It Well principle.
+
 # Testing
 
 To run unit tests:
