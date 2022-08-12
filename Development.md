@@ -12,6 +12,13 @@ $ cd clairvoyance
 $ python3 -m unittest tests/*_test.py
 ```
 
+# Publishing
+
+```
+git tag v2.0.1 main
+git push origin v2.0.1
+```
+
 # How clairvoyance works?
 
 Since we're trying to obtain valid schema it's good to know what essential components each valid schema has. Pick a schema of your choice and look at top-level keys.
