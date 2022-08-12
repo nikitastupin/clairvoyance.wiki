@@ -7,14 +7,14 @@
 
 To run unit tests:
 
-```
-$ cd clairvoyance
-$ python3 -m unittest tests/*_test.py
+```bash
+cd clairvoyance
+python3 -m unittest tests/*_test.py
 ```
 
 # Publishing
 
-```
+```bash
 git tag v2.0.1 main
 git push origin v2.0.1
 ```
@@ -23,8 +23,11 @@ git push origin v2.0.1
 
 Since we're trying to obtain valid schema it's good to know what essential components each valid schema has. Pick a schema of your choice and look at top-level keys.
 
+```bash
+cat schema.json | jq '.data.__schema | keys'
 ```
-$ cat schema.json | jq '.data.__schema | keys'
+
+```json
 [
   "directives",
   "mutationType",
@@ -38,8 +41,11 @@ We can skip `directives` for now, as well as `mutationType`, `queryType` and `su
 
 The interesting part is `types` key. Let's take a closer look at it. It's an array each element of which is following.
 
+```bash
+cat schema.json | jq '.data.__schema.types[0] | keys'
 ```
-$ cat schema.json | jq '.data.__schema.types[0] | keys'
+
+```json
 [
   "description",
   "enumValues",
@@ -66,13 +72,13 @@ _Please note that examples shown on fields but same techniques apply to argument
 
 If we supply invalid field which is similar to valid field, underlying graphql-js library will kindly give us list of suggestions with valid fields.
 
-```
+```json
 {
   "query": "{ star }"
 }
 ```
 
-```
+```json
 {
   "errors": [
     {
@@ -92,13 +98,13 @@ More information about this behaviour can be found in [How apollo-server suggest
 
 ### Valid fields cause specific errors or do not cause errors at all 
 
-```
+```json
 {
   "query": "{ vehicle }"
 }
 ```
 
-```
+```json
 {
   "errors": [
     {
@@ -120,13 +126,13 @@ So we can understand if field is valid even without suggestions.
 
 `film` field requires `id` or `filmID` to be provided.
 
-```
+```json
 {
   "query": "{ film {id} }"
 }
 ```
 
-```
+```json
 {
   "errors": [
     {
@@ -150,13 +156,13 @@ So we can understand if field is valid even without suggestions.
 
 However it doesn't matter in case of obtaining field name and type because Apollo Server / graphql-js kindly generates error messages for `film`'s fields even without valid arguments.
 
-```
+```json
 {
   "query": "{ film { titl } }"
 }
 ```
 
-```
+```json
 {
   "errors": [
     {
@@ -176,13 +182,13 @@ However it doesn't matter in case of obtaining field name and type because Apoll
 
 If we supply multiple fields, we'll get error for each field.
 
-```
+```json
 {
   "query": "{ star spice }"
 }
 ```
 
-```
+```json
 {
   "errors": [
     {
