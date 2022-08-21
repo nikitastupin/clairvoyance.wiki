@@ -236,3 +236,20 @@ This module contains code for creating schema. There are two main types of funct
 This module contains classes for various GraphQL concepts such as `Schema`, `Type`, `Field`, `InputValue`, `TypeRef`. Each of them has methods for converting to / from JSON.
 
 There is also `Config` class which holds GraphQL endpoint configuration (e.g. URL, headers, bucket size).
+
+## Performance
+
+> Concerning async, there still is room for improvements, I'll push some as I review the integrity of clairvoyance features.
+> 
+> So, a program is either I/O or CPU bound.
+>
+> If it's CPU bound, you want to start multiple process/worker to take over each CPU (in python there is the GIL which make it harder etc..)
+> 
+> Clairvoyance is a I/O bound program.
+> 
+> The aiohttp module implements a few recycling mechanism but it takes over sync program because you can proceed task while waiting for server. Basically, requests module block the thread until the server replies completely and in a HTTP request lifecycle, this is the longest time elapsed.
+> 
+> The idea is to send a batch of requests and wait for the batch once.
+> Complexity wide, the waiting time will result in O(n) -> O(1).
+
+by @c3b5aw
