@@ -14,12 +14,12 @@ python3 -m unittest tests/*_test.py
 
 # Publishing
 
-First of all bump version in the `pyproject.toml`.
-
-```bash
-git tag v2.0.1 main
-git push origin v2.0.1
-```
+1. First bump version in the `pyproject.toml`
+2. Then trigger the CD process
+    ```bash
+    git tag v2.0.1 main
+    git push origin v2.0.1
+    ```
 
 # How clairvoyance works?
 
