@@ -14,12 +14,29 @@ python3 -m unittest tests/*_test.py
 
 # Publishing
 
-1. First bump version in the `pyproject.toml`
-2. Then trigger the CD process
-    ```bash
-    git tag v2.0.1 main
-    git push origin v2.0.1
-    ```
+Set the tag environment variable:
+
+```shell
+export V=2.5.5
+```
+
+Change the version in the `pyproject.toml` file (the command works on macOS):
+
+```shell
+sed -i '' -E "s/version = \"[0-9]+\.[0-9]+\.[0-9]+\"/version = \"$V\"/" pyproject.toml
+```
+
+```shell
+git commit -am 'bump version'
+git push
+```
+
+Finally, trigger the CD process:
+
+```shell
+git tag "v$V" main
+git push origin "v$V"
+```
 
 # How clairvoyance works?
 
